@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">DeutschTok</string>
+    <string name="title_activity_main">DeutschTok</string>
+    <string name="package_name">id.sch.santalaurensia.deutschtok</string>
+    <string name="custom_url_scheme">id.sch.santalaurensia.deutschtok</string>
+</resources>

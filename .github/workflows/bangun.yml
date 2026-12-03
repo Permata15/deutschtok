@@ -1,0 +1,86 @@
+name: Bangun website & APK
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  bangun:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - uses: android-actions/setup-android@v3
+
+      - name: Pasang dependensi
+        run: npm ci
+
+      - name: Salin web ke proyek Android
+        run: npx cap sync android
+
+      - name: Siapkan kunci tanda tangan (jika ada di Secrets)
+        env:
+          KS: ${{ secrets.DT_KEYSTORE_BASE64 }}
+        run: |
+          if [ -n "$KS" ]; then
+            echo "$KS" | base64 -d > "$RUNNER_TEMP/dt.keystore"
+            echo "DT_KEYSTORE_PATH=$RUNNER_TEMP/dt.keystore" >> "$GITHUB_ENV"
+          fi
+
+      - name: Bangun APK
+        env:
+          DT_KEYSTORE_PASSWORD: ${{ secrets.DT_KEYSTORE_PASSWORD }}
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon --stacktrace
+
+      - name: Gabungkan website + APK
+        run: |
+          mkdir -p situs
+          cp -r web/. situs/
+          cp android/app/build/outputs/apk/debug/app-debug.apk situs/DeutschTok.apk
+          ls -la situs
+
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: situs
+
+      - name: Terbitkan APK di Releases
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: apk-terbaru
+          name: DeutschTok APK (terbaru)
+          body: "APK Android DeutschTok. Unduh DeutschTok.apk lalu pasang (izinkan 'instal dari sumber tidak dikenal')."
+          make_latest: true
+          files: situs/DeutschTok.apk
+
+  terbitkan:
+    needs: bangun
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - id: pages
+        uses: actions/deploy-pages@v4

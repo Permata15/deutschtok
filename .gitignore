@@ -1,0 +1,9 @@
+node_modules/
+.netlify
+*.log
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/.idea/
+android/captures/

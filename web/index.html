@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#0b0b10">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="DeutschTok — video pendek berbahasa Jerman khusus siswa SMA Santa Laurensia.">
+  <title>DeutschTok</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon-192.png">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Layar: belum dikonfigurasi -->
+  <section id="layar-setup" class="layar layar-tengah" hidden>
+    <div class="kartu-tengah">
+      <div class="logo-besar" aria-hidden="true">DT</div>
+      <h1>DeutschTok belum disambungkan</h1>
+      <p>Isi <code>SUPABASE_URL</code> dan <code>SUPABASE_KEY</code> di file <code>config.js</code>, lalu unggah ulang.</p>
+    </div>
+  </section>
+
+  <!-- Layar: masuk -->
+  <section id="layar-masuk" class="layar layar-tengah" hidden>
+    <div class="kartu-tengah">
+      <div class="logo-besar" aria-hidden="true">DT</div>
+      <h1>DeutschTok</h1>
+      <p class="sub">Video pendek. 100% Deutsch. 🇩🇪</p>
+      <button id="btn-google" class="btn btn-utama btn-lebar" type="button">
+        <svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>
+        Masuk dengan akun sekolah
+      </button>
+      <p class="kecil">Hanya untuk akun <b>@santa-laurensia.sch.id</b> yang sudah diundang guru.</p>
+      <p id="pesan-masuk" class="pesan-error" role="alert" hidden></p>
+      <a class="btn btn-lebar unduh-apk" href="DeutschTok.apk" download>🤖 Unduh aplikasi Android (APK)</a>
+    </div>
+  </section>
+
+  <!-- Aplikasi utama -->
+  <div id="aplikasi" hidden>
+    <header class="atas">
+      <span class="judul-atas" id="judul-atas">DeutschTok</span>
+      <button id="btn-musik" class="btn-ikon" type="button" aria-label="Musik latar" title="Musik latar">🎵</button>
+    </header>
+
+    <!-- BERANDA / FEED -->
+    <main id="view-beranda" class="view">
+      <div id="feed" class="feed" aria-label="Video"></div>
+      <div id="feed-kosong" class="kosong" hidden>
+        <p class="emoji">🎬</p>
+        <p>Belum ada video. Jadilah yang pertama!</p>
+        <button class="btn btn-utama" type="button" data-ke="unggah">Unggah video</button>
+      </div>
+      <div id="petunjuk-suara" class="petunjuk-suara" hidden>🔊 Ketuk untuk menyalakan suara</div>
+    </main>
+
+    <!-- PERINGKAT -->
+    <main id="view-peringkat" class="view view-gulir" hidden>
+      <h2 class="judul-view">🏆 Bestenliste</h2>
+      <div class="tab" role="tablist">
+        <button class="tab-btn aktif" data-papan="video" role="tab" type="button">Video terbanyak</button>
+        <button class="tab-btn" data-papan="skor" role="tab" type="button">Skor keaktifan</button>
+      </div>
+      <div class="chip-baris">
+        <button class="chip aktif" data-periode="semua" type="button">Semua</button>
+        <button class="chip" data-periode="minggu" type="button">7 hari terakhir</button>
+      </div>
+      <div id="podium" class="podium"></div>
+      <ol id="daftar-peringkat" class="daftar-peringkat"></ol>
+    </main>
+
+    <!-- UNGGAH -->
+    <main id="view-unggah" class="view view-gulir" hidden>
+      <h2 class="judul-view">🎥 Video baru</h2>
+      <div id="unggah-pilih" class="unggah-pilih">
+        <button id="btn-buka-kamera" class="btn btn-utama btn-lebar" type="button">📹 Rekam di aplikasi (hemat kuota)</button>
+        <label class="btn btn-lebar">
+          <input id="file-rekam" type="file" accept="video/*" capture="user" hidden>
+          📱 Rekam dengan kamera HP
+        </label>
+        <label class="btn btn-lebar">
+          <input id="file-galeri" type="file" accept="video/mp4,video/webm,video/quicktime,video/*" hidden>
+          📁 Pilih dari galeri
+        </label>
+        <ul class="aturan">
+          <li>🇩🇪 Bicara dalam <b>bahasa Jerman</b>, dengan jelas.</li>
+          <li>⏱️ Maksimal <span id="aturan-durasi">90</span> detik, <span id="aturan-ukuran">50</span> MB.</li>
+          <li>🙂 Sopan, tidak mengejek teman.</li>
+          <li>👩‍🏫 Video tampil setelah disetujui guru.</li>
+        </ul>
+      </div>
+      <div id="perekam" class="perekam" hidden>
+        <video id="kamera" class="kamera" playsinline muted autoplay></video>
+        <div class="perekam-atas"><span id="timer-rekam" class="timer-rekam">0:00</span></div>
+        <div class="perekam-bawah">
+          <button id="btn-tutup-kamera" class="btn-ikon" type="button" aria-label="Tutup kamera">✕</button>
+          <button id="btn-rekam" class="btn-rekam" type="button" aria-label="Mulai merekam"><span></span></button>
+          <button id="btn-balik-kamera" class="btn-ikon" type="button" aria-label="Ganti kamera depan/belakang">🔄</button>
+        </div>
+        <p class="perekam-tips">Sprich laut und deutlich! 🇩🇪</p>
+      </div>
+      <form id="form-unggah" hidden novalidate>
+        <video id="pratinjau" class="pratinjau" playsinline muted loop controls controlslist="nodownload noremoteplayback" disablepictureinpicture></video>
+        <label for="caption" class="label">Caption (wajib bahasa Jerman)</label>
+        <textarea id="caption" rows="3" maxlength="300" placeholder="z. B. Hallo! Heute zeige ich euch meine Schule." required></textarea>
+        <p id="cek-caption" class="cek" aria-live="polite"></p>
+        <label class="centang"><input id="setuju" type="checkbox"> Saya berbicara bahasa Jerman di video ini dan isinya sopan.</label>
+        <div class="progres" id="progres" hidden><div id="progres-isi"></div></div>
+        <p id="pesan-unggah" class="pesan-error" role="alert" hidden></p>
+        <div class="baris-tombol">
+          <button type="button" id="btn-batal-unggah" class="btn">Batal</button>
+          <button type="submit" id="btn-kirim" class="btn btn-utama">Kirim ke guru</button>
+        </div>
+      </form>
+    </main>
+
+    <!-- PROFIL -->
+    <main id="view-profil" class="view view-gulir" hidden>
+      <div class="profil-kepala">
+        <div class="avatar" id="avatar"></div>
+        <div>
+          <h2 id="profil-nama"></h2>
+          <p id="profil-info" class="redup"></p>
+        </div>
+      </div>
+      <div class="kotak-skor">
+        <div><b id="skor-total">0</b><span>Skor</span></div>
+        <div><b id="skor-video">0</b><span>Video</span></div>
+        <div><b id="skor-komentar">0</b><span>Komentar</span></div>
+        <div><b id="skor-suka">0</b><span>Like</span></div>
+        <div><b id="skor-tonton">0</b><span>Ditonton</span></div>
+      </div>
+      <details class="info-poin">
+        <summary>Cara mendapat poin</summary>
+        <ul>
+          <li>🎬 Video disetujui guru: <b>+10</b></li>
+          <li>💬 Komentar berbahasa Jerman: <b>+3</b> (maks. 10 komentar/hari)</li>
+          <li>❤️ Memberi like: <b>+1</b> (maks. 30/hari)</li>
+          <li>👀 Menonton video teman: <b>+1</b> (maks. 30/hari)</li>
+          <li>⭐ Videomu di-like teman: <b>+1</b></li>
+        </ul>
+      </details>
+      <h3 class="sub-judul">Videoku</h3>
+      <div id="video-saya" class="grid-video"></div>
+      <div class="pengaturan">
+        <button id="btn-pasang" class="btn btn-lebar" type="button" hidden>📲 Pasang aplikasi di HP</button>
+        <a class="btn btn-lebar unduh-apk" href="DeutschTok.apk" download>🤖 Unduh aplikasi Android (APK) — anti screenshot</a>
+        <label class="centang"><input id="set-musik" type="checkbox"> Musik latar (otomatis diam saat video bersuara)</label>
+        <button id="btn-keluar" class="btn btn-lebar" type="button">Keluar</button>
+      </div>
+    </main>
+
+    <!-- PANEL GURU -->
+    <main id="view-guru" class="view view-gulir" hidden>
+      <h2 class="judul-view">👩‍🏫 Panel guru</h2>
+      <div class="tab tab-gulir" role="tablist">
+        <button class="tab-btn aktif" data-guru="moderasi" type="button">Moderasi <span id="badge-moderasi" class="badge" hidden></span></button>
+        <button class="tab-btn" data-guru="siswa" type="button">Siswa</button>
+        <button class="tab-btn" data-guru="filter" type="button">Filter kata</button>
+        <button class="tab-btn" data-guru="rekap" type="button">Rekap nilai</button>
+      </div>
+
+      <section id="guru-moderasi" class="guru-bagian">
+        <div id="daftar-moderasi"></div>
+      </section>
+
+      <section id="guru-siswa" class="guru-bagian" hidden>
+        <label class="label" for="input-undangan">Undang siswa — satu baris per siswa: <code>email, nama, kelas</code><br><span class="redup">Bisa langsung tempel dari Excel (3 kolom).</span></label>
+        <textarea id="input-undangan" rows="5" placeholder="budi.santoso@santa-laurensia.sch.id, Budi Santoso, 11A"></textarea>
+        <label class="centang"><input id="undang-guru" type="checkbox"> Undang sebagai <b>guru</b></label>
+        <button id="btn-undang" class="btn btn-utama btn-lebar" type="button">Kirim undangan</button>
+        <p id="pesan-undang" class="cek" aria-live="polite"></p>
+        <input id="cari-siswa" class="cari" type="search" placeholder="Cari nama / kelas / email…" aria-label="Cari siswa">
+        <div id="daftar-undangan" class="tabel-wrap"></div>
+      </section>
+
+      <section id="guru-filter" class="guru-bagian" hidden>
+        <div class="kartu">
+          <p><b>Kamus Jerman:</b> <span id="info-kamus">…</span></p>
+          <button id="btn-kamus" class="btn btn-lebar" type="button">📚 Pasang / perbarui kamus Jerman</button>
+          <div class="progres" id="progres-kamus" hidden><div id="progres-kamus-isi"></div></div>
+        </div>
+        <div class="kartu">
+          <p><b>Uji filter</b></p>
+          <input id="uji-teks" class="cari" type="text" placeholder="Ketik kalimat untuk diuji…">
+          <p id="hasil-uji" class="cek"></p>
+        </div>
+        <div class="kartu">
+          <p><b>Blokir kata / frasa</b></p>
+          <input id="blok-kata" class="cari" type="text" placeholder="mis. doof  atau  du bist doof">
+          <div class="baris-tombol">
+            <select id="blok-jenis" aria-label="Jenis">
+              <option value="kasar">Kasar / tidak pantas</option>
+              <option value="bully">Bullying</option>
+              <option value="asing">Bukan bahasa Jerman</option>
+            </select>
+            <button id="btn-blok" class="btn btn-utama" type="button">Blokir</button>
+          </div>
+        </div>
+        <div class="kartu">
+          <p><b>Kata yang sering ditolak</b> <span class="redup">— kalau ternyata kata Jerman, klik "Izinkan".</span></p>
+          <div id="daftar-ditolak"></div>
+        </div>
+        <details class="kartu">
+          <summary><b>Daftar kata terlarang</b></summary>
+          <div id="daftar-terlarang"></div>
+        </details>
+      </section>
+
+      <section id="guru-rekap" class="guru-bagian" hidden>
+        <p class="redup">Rekap keaktifan semua siswa (bisa diunduh ke Excel sebagai CSV).</p>
+        <button id="btn-csv" class="btn btn-utama btn-lebar" type="button">⬇️ Unduh rekap (CSV)</button>
+        <div id="tabel-rekap" class="tabel-wrap"></div>
+      </section>
+    </main>
+
+    <!-- NAVIGASI BAWAH -->
+    <nav class="nav-bawah" aria-label="Navigasi utama">
+      <button class="nav-btn aktif" data-ke="beranda" type="button" aria-label="Beranda">
+        <svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg><span>Beranda</span>
+      </button>
+      <button class="nav-btn" data-ke="peringkat" type="button" aria-label="Peringkat">
+        <svg viewBox="0 0 24 24"><path d="M7 21V11h4v10zm6 0V4h4v17zM1 21v-6h4v6zm18 0v-8h4v8z"/></svg><span>Peringkat</span>
+      </button>
+      <button class="nav-btn nav-plus" data-ke="unggah" type="button" aria-label="Unggah video">
+        <span class="plus">+</span>
+      </button>
+      <button class="nav-btn" data-ke="profil" type="button" aria-label="Profil">
+        <svg viewBox="0 0 24 24"><path d="M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm0 2c-5 0-9 2.5-9 6v2h18v-2c0-3.5-4-6-9-6z"/></svg><span>Profil</span>
+      </button>
+      <button class="nav-btn" data-ke="guru" type="button" aria-label="Panel guru" id="nav-guru" hidden>
+        <svg viewBox="0 0 24 24"><path d="M12 3 1 9l11 6 9-4.9V17h2V9zM5 13.2V17l7 4 7-4v-3.8L12 17z"/></svg><span>Guru</span>
+      </button>
+    </nav>
+
+    <!-- LEMBAR KOMENTAR -->
+    <div id="lembar-komentar" class="lembar" hidden role="dialog" aria-modal="true" aria-labelledby="judul-komentar">
+      <div class="lembar-latar" data-tutup></div>
+      <div class="lembar-isi">
+        <div class="lembar-kepala">
+          <b id="judul-komentar">Kommentare</b>
+          <button class="btn-ikon" data-tutup type="button" aria-label="Tutup">✕</button>
+        </div>
+        <ul id="daftar-komentar" class="daftar-komentar"></ul>
+        <form id="form-komentar" class="form-komentar">
+          <p id="cek-komentar" class="cek" aria-live="polite"></p>
+          <div class="baris-input">
+            <input id="input-komentar" type="text" maxlength="300" placeholder="Schreib auf Deutsch…" autocomplete="off" aria-label="Komentar dalam bahasa Jerman">
+            <button id="btn-kirim-komentar" class="btn btn-utama" type="submit">Senden</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <div id="tirai" class="tirai" hidden>🔒 Konten dilindungi</div>
+
+  <script src="config.js"></script>
+  <script src="supabase.js"></script>
+  <script src="musik.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

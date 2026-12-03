@@ -1,0 +1,13 @@
+{
+  "appId": "id.sch.santalaurensia.deutschtok",
+  "appName": "DeutschTok",
+  "webDir": "web",
+  "server": {
+    "url": "https://permata15.github.io/deutschtok/",
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": false,
+    "backgroundColor": "#0b0b10"
+  }
+}
