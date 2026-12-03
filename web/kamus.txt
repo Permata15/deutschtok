@@ -21669,12 +21669,15 @@ chauvinistischer
 chauvinistisches
 chcyan
 check
+checke
 checken
 checkliste
 checklisten
 checkpoint
 checkpunkt
 checks
+checkst
+checkt
 cheerleader
 cheerleaderin
 cheerleaderinnen
@@ -21795,8 +21798,12 @@ chilenische
 chilenischen
 chilenischer
 chiles
+chille
 chillen
 chillig
+chillst
+chillt
+chillte
 china
 chinamann
 chinaporzellan
@@ -25189,6 +25196,8 @@ dowding
 download
 downloade
 downloaden
+downloadest
+downloadet
 downloads
 downsyndrom
 dozent
@@ -42160,6 +42169,9 @@ gammelige
 gammeliger
 gammler
 gammlig
+gamst
+gamt
+gamte
 gandhi
 gandhis
 gang
@@ -43106,6 +43118,7 @@ gedoens
 gedoest
 gedopt
 gedopter
+gedownloadet
 gedraenge
 gedraengelt
 gedraengt
@@ -47063,6 +47076,7 @@ gesetzwidrig
 gesetzwidrige
 gesetzwidriges
 geseufzt
+geshoppt
 gesichert
 gesicherte
 gesicherten
@@ -47144,6 +47158,7 @@ gesinnungswandel
 gesittet
 gesittete
 gesitteten
+geskatet
 gesoeff
 gesoffen
 gesogen
@@ -47428,6 +47443,7 @@ gestrandete
 gestrandeten
 gestrandeter
 gestrauchelt
+gestreamt
 gestrebt
 gestreckt
 gestreckte
@@ -47746,8 +47762,10 @@ geuebte
 geuebten
 geuebter
 geuebtes
+geupdatet
 geurteilt
 gevierteilt
+gevloggt
 gevoegelt
 gewachsen
 gewachsene
@@ -48279,6 +48297,7 @@ gezinkten
 gezirpe
 gezischt
 gezittert
+gezockt
 gezoegert
 gezogen
 gezogene
@@ -72784,8 +72803,11 @@ ligen
 like
 liken
 likes
+likest
+liket
 likoer
 likoere
+likte
 lila
 lilafarbene
 lilafarbenen
@@ -85622,6 +85644,7 @@ perforierten
 perforiertes
 performance
 performancekuenstler
+performe
 performen
 performt
 pergament
@@ -87868,6 +87891,7 @@ postbox
 postbuero
 postdienst
 postdirektor
+poste
 posteingang
 posten
 postenkommandant
@@ -87875,6 +87899,8 @@ postens
 poster
 postern
 postest
+postet
+postete
 postfach
 postfaecher
 postfiliale
@@ -104037,8 +104063,12 @@ shirleys
 shirt
 shogun
 shop
+shoppe
 shoppen
 shopping
+shoppst
+shoppt
+shoppte
 shops
 shorts
 show
@@ -105015,9 +105045,12 @@ skandinavischen
 skandinavischer
 skandinavisches
 skat
+skate
 skateboard
 skateboards
 skaten
+skatest
+skatet
 skeleton
 skelett
 skelette
@@ -110331,9 +110364,12 @@ strausseneier
 straussenfeder
 straussenfedern
 strawinsky
+streame
 streamen
 streamer
 streaming
+streamst
+streamt
 streb
 strebe
 streben
@@ -128059,6 +128095,10 @@ vizerektor
 vizestatthalter
 vlies
 vlog
+vlogge
+vloggen
+vloggst
+vloggt
 vlogs
 voegel
 voegelchen
