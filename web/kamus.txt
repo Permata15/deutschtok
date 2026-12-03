@@ -5232,6 +5232,8 @@ animation
 animationen
 animationsfilm
 animationsregie
+anime
+animes
 animieren
 animiert
 animierte
@@ -6568,6 +6570,7 @@ apotheker
 apothekerin
 apothekers
 apothekertochter
+app
 appalachen
 apparat
 apparate
@@ -6611,6 +6614,7 @@ applizieren
 apportieren
 apportiert
 approbation
+apps
 aprikose
 aprikosen
 aprikosenhuhn
@@ -19744,6 +19748,7 @@ boxturnier
 boxunterricht
 boxwelt
 boy
+boygroup
 boykott
 boykottiere
 boykottieren
@@ -20389,6 +20394,8 @@ brotteig
 brotverdiener
 brotverkaeufer
 brotzeit
+brownie
+brownies
 browser
 browserverlauf
 bruch
@@ -21230,6 +21237,7 @@ burg
 burgade
 burgdorf
 burgen
+burger
 burgfest
 burgfraeulein
 burggraben
@@ -21453,9 +21461,11 @@ cannabis
 cannes
 canon
 canossa
+cap
 cappuccino
 cappuccinomaschine
 cappuccinos
+caps
 caravan
 cardin
 caritas
@@ -21474,6 +21484,7 @@ casanova
 casanovas
 casino
 casinos
+casting
 castor
 castro
 castros
@@ -21510,6 +21521,8 @@ ceylon
 ch
 chalet
 chalets
+challenge
+challenges
 chamaeleon
 chamaeleons
 champagner
@@ -21782,6 +21795,8 @@ chilenische
 chilenischen
 chilenischer
 chiles
+chillen
+chillig
 china
 chinamann
 chinaporzellan
@@ -22024,6 +22039,8 @@ clusterbomben
 clusters
 cm
 co
+coach
+coaching
 coats
 cobalt
 coburg
@@ -22705,6 +22722,7 @@ dampfwaffe
 dampfwalze
 dampfwolke
 danach
+dance
 dandy
 dandys
 daneben
@@ -24945,6 +24963,8 @@ donnerten
 donnertrommler
 donnerwetter
 donnerwolke
+donut
+donuts
 donwell
 doof
 doofe
@@ -27233,6 +27253,7 @@ dynamos
 dynastie
 dynastien
 dyslexie
+easy
 ebbe
 ebben
 ebbt
@@ -30581,6 +30602,8 @@ emittiert
 emma
 emmas
 emmentaler
+emoji
+emojis
 emoticon
 emoticons
 emotion
@@ -34427,6 +34450,8 @@ esoterische
 esoterischen
 espenlaub
 esperanto
+esport
+esports
 espresso
 espressomaschine
 espressos
@@ -34700,6 +34725,8 @@ evangelisten
 evangelium
 evangeliums
 evas
+event
+events
 eventualitaet
 eventualitaeten
 eventuell
@@ -35577,6 +35604,7 @@ fairerweise
 faires
 fairman
 fairness
+fairplay
 fairste
 faksimile
 fakt
@@ -36136,6 +36164,7 @@ fasern
 faseroptik
 faserproben
 faserspuren
+fashion
 fass
 fassade
 fassaden
@@ -36320,6 +36349,7 @@ federung
 federvieh
 fedora
 fee
+feed
 feedback
 feedbackschleife
 feen
@@ -39406,6 +39436,8 @@ folienkartoffel
 folklore
 folkloremusik
 folkloristische
+follower
+followerin
 folsaeure
 folter
 folterbank
@@ -39439,6 +39471,7 @@ fontaene
 fontaenen
 fontainebleau
 fontanne
+football
 foppen
 foppt
 forciere
@@ -42112,8 +42145,14 @@ galvins
 gamasche
 gamaschen
 gamaschenheld
+game
 gameboy
 gameboys
+gamen
+gamer
+gamerin
+games
+gaming
 gamma
 gammastrahlen
 gammastrahlung
@@ -42925,6 +42964,7 @@ gebuttert
 gechartert
 gechattet
 gecheckt
+gechillt
 geck
 gecken
 gecko
@@ -44923,6 +44963,8 @@ geliehenen
 geliehener
 geliehenes
 geliftet
+geliked
+gelikt
 gelinde
 gelindert
 gelingen
@@ -45699,6 +45741,7 @@ gepolsterten
 gepolsterter
 gepolt
 gepolter
+gepostet
 gepraege
 gepraegt
 gepraegte
@@ -48413,8 +48456,11 @@ giraffe
 giraffen
 giraffenbaby
 giraffenherde
+girl
 girlande
 girlanden
+girlgroup
+girls
 giro
 girokonto
 gironde
@@ -52063,6 +52109,7 @@ hantierte
 hapert
 haperte
 happig
+happy
 happyend
 happyends
 harakiri
@@ -52204,6 +52251,8 @@ hasenscharte
 hasenscharten
 hasenzaehne
 hasenzahn
+hashtag
+hashtags
 haskell
 hass
 hassanis
@@ -55359,6 +55408,7 @@ hexern
 hexers
 hext
 hextall
+hey
 hi
 hie
 hieb
@@ -56617,6 +56667,7 @@ hinzuzufuegen
 hinzuzuziehen
 hiobsbotschaft
 hiobsbotschaften
+hiphop
 hippie
 hippies
 hippodrom
@@ -57959,6 +58010,8 @@ honorars
 honoratioren
 honorieren
 honoriert
+hoodie
+hoodies
 hopfen
 hoppel
 hoppeln
@@ -59516,6 +59569,9 @@ infizierung
 inflation
 inflationaer
 inflationsrate
+influencer
+influencerin
+influencern
 influenza
 info
 infoblatt
@@ -63659,6 +63715,7 @@ kidnappers
 kidnappt
 kidnappte
 kidnappten
+kids
 kiebitz
 kiebitzen
 kiefer
@@ -67448,6 +67505,7 @@ kotzt
 kotzte
 kotzten
 kp
+kpop
 krabbe
 krabbel
 krabbele
@@ -72723,6 +72781,9 @@ ligaspiel
 ligatur
 ligaturen
 ligen
+like
+liken
+likes
 likoer
 likoere
 lila
@@ -72949,6 +73010,7 @@ liverpool
 liveschaltung
 livesendung
 liveshow
+livestream
 liveuebertragung
 livingstone
 liz
@@ -73326,6 +73388,8 @@ london
 londoner
 londonern
 londons
+look
+looks
 lorbeer
 lorbeerblaetter
 lorbeerblatt
@@ -74623,6 +74687,7 @@ makellosem
 makellosen
 makelloser
 makelloses
+makeup
 makkaroni
 makler
 maklerbuero
@@ -74780,8 +74845,10 @@ mandschurei
 manege
 manfred
 manfreds
+manga
 mangan
 mangans
+mangas
 mangel
 mangelernaehrung
 mangelhaft
@@ -76973,6 +77040,7 @@ milizgruppe
 milizionaer
 milizionaere
 milizionaeren
+milkshake
 millennium
 millenniums
 milliardaer
@@ -79258,6 +79326,8 @@ muffige
 muffigen
 muffiger
 muffiges
+muffin
+muffins
 mulatte
 mulatten
 mulde
@@ -81575,6 +81645,7 @@ nester
 nestern
 nesthaekchen
 nests
+netflix
 netscape
 nett
 nettaussehender
@@ -81904,6 +81975,7 @@ nicaragua
 nicaraguanische
 nicaraguanischen
 nicaraguas
+nice
 nicht
 nichtachtung
 nichtaus
@@ -84254,6 +84326,8 @@ otters
 otto
 ottomanischen
 ottos
+outfit
+outfits
 output
 outsider
 outsidern
@@ -87062,6 +87136,8 @@ playboy
 playboys
 player
 players
+playlist
+playlists
 plazenta
 plazentaabloesung
 plazentaloesung
@@ -87576,6 +87652,7 @@ poolspieler
 pooltisch
 pop
 popanz
+popcorn
 pope
 popelige
 popeligen
@@ -87839,6 +87916,7 @@ postorchester
 postproduktion
 postraub
 postraum
+posts
 postsack
 postsaecke
 postschiff
@@ -90513,6 +90591,7 @@ ranzulassen
 ranzumachen
 ranzunehmen
 ranzuschmeissen
+rap
 raphael
 raphaels
 rapid
@@ -90526,6 +90605,8 @@ rappelt
 rappelte
 rappelvoll
 rappen
+rapper
+rapperin
 rapport
 rapportfuehrer
 raps
@@ -103953,8 +104034,11 @@ sherryglaeser
 sherrys
 shirley
 shirleys
+shirt
 shogun
 shop
+shoppen
+shopping
 shops
 shorts
 show
@@ -104933,6 +105017,7 @@ skandinavisches
 skat
 skateboard
 skateboards
+skaten
 skeleton
 skelett
 skelette
@@ -105120,10 +105205,17 @@ smileys
 smog
 smoking
 smolensk
+smoothie
+smoothies
 smyrna
+snack
 snackbar
+snacks
+sneaker
+sneakers
 snob
 snobs
+snowboard
 so
 sobald
 socke
@@ -105741,6 +105833,7 @@ sorgt
 sorgte
 sorgten
 sorgtest
+sorry
 sorte
 sorten
 sortier
@@ -109758,6 +109851,7 @@ stoppten
 stoppuhr
 stoppzeichen
 storch
+stories
 storniere
 stornieren
 storniert
@@ -110237,6 +110331,8 @@ strausseneier
 straussenfeder
 straussenfedern
 strawinsky
+streamen
+streamer
 streaming
 streb
 strebe
@@ -111009,6 +111105,9 @@ stutzer
 stutzig
 stutzt
 stutzte
+style
+styling
+stylisch
 stylist
 stylisten
 stylistin
@@ -111645,6 +111744,7 @@ superspionin
 superspitze
 supersportler
 superstaerke
+superstar
 superstark
 superstarke
 superstolz
@@ -111960,6 +112060,7 @@ tabellenfuehrer
 tabellenkalkulation
 tableau
 tableaus
+tablet
 tablett
 tablette
 tabletten
@@ -112956,6 +113057,7 @@ teenagern
 teenagers
 teenagersex
 teenagerzeit
+teenie
 teeparty
 teepartys
 teepause
@@ -114176,6 +114278,8 @@ tigerpapa
 tigers
 tigerschwanz
 tiki
+tiktok
+tiktoker
 tilde
 tilden
 tilge
@@ -115770,6 +115874,7 @@ trendbewusst
 trends
 trendsetter
 trendwende
+trendy
 trenn
 trenne
 trenneman
@@ -116466,6 +116571,7 @@ tschues
 tschuess
 tschuldigung
 tsetsefliege
+tshirt
 tsunami
 tsunamis
 tu
@@ -127952,6 +128058,8 @@ vizeregenten
 vizerektor
 vizestatthalter
 vlies
+vlog
+vlogs
 voegel
 voegelchen
 voegele
@@ -131293,6 +131401,7 @@ wedelt
 wedelte
 weder
 wedle
+weekend
 weg
 weganweisungen
 wegballern
@@ -134983,6 +135092,7 @@ wordpool
 worin
 workaholic
 workaholics
+workout
 workshop
 workshops
 worms
@@ -135487,6 +135597,8 @@ yorkerinnen
 yorkman
 yorks
 yosemite
+youtuber
+youtuberin
 yuppie
 yuppies
 yvonne

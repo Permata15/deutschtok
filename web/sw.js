@@ -1,6 +1,6 @@
 // Service worker: menyimpan "kerangka" aplikasi agar cepat dibuka & bisa dipasang.
 // Video dan data TIDAK disimpan di HP (tetap privat di server).
-const CACHE = 'deutschtok-v2';
+const CACHE = 'deutschtok-v3';
 const KERANGKA = ['./', 'index.html', 'style.css', 'app.js', 'musik.js', 'config.js', 'supabase.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(KERANGKA))); self.skipWaiting(); });
 self.addEventListener('activate', (e) => {

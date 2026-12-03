@@ -123,7 +123,11 @@
       return tampilMasuk('Gunakan akun sekolah @' + C.DOMAIN_SEKOLAH + '.');
     }
     const { data, error } = await sb.from('profil').select('*').eq('id', s.user.id).maybeSingle();
-    if (error || !data) {
+    if (error) {
+      // gangguan koneksi/sesi: jangan langsung keluar, cukup minta coba lagi
+      return tampilMasuk('Koneksi bermasalah. Tutup lalu buka lagi aplikasinya, atau masuk ulang.');
+    }
+    if (!data) {
       await sb.auth.signOut();
       return tampilMasuk('Akunmu belum diundang guru. Minta gurumu menambahkan email ' + email + '.');
     }
@@ -140,6 +144,12 @@
     keView('beranda');
     if (saya.peran === 'guru') hitungModerasi();
   }
+
+  // Perbarui sesi saat aplikasi dibuka lagi (HP sering menghentikan timer di latar belakang)
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') { sb.auth.startAutoRefresh(); sb.auth.getSession(); }
+    else sb.auth.stopAutoRefresh();
+  });
 
   sb.auth.onAuthStateChange((event, s) => {
     if (event === 'SIGNED_OUT') { saya = null; return; }
@@ -496,7 +506,7 @@
       const t = input.value.trim();
       if (!t) { out.textContent = ''; out.className = 'cek'; return; }
       const { data, error } = await sb.rpc('cek_teks', { teks: t, catat: false });
-      if (error || !data) return;
+      if (error || !data) { out.textContent = '⚠️ Tidak bisa memeriksa sekarang. Periksa internet, lalu coba lagi.'; out.className = 'cek salah'; return; }
       out.textContent = data.ok ? '✅ ' + data.pesan : '⛔ ' + data.pesan;
       out.className = 'cek ' + (data.ok ? 'ok' : 'salah');
       if (tombol) tombol.disabled = !data.ok;
