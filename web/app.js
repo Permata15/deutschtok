@@ -40,6 +40,29 @@
   });
 
   let saya = null;        // profil pengguna
+
+  // ---------- musik dari guru (dipakai editor) ----------
+  let cacheMusikGuru = null, waktuCacheMusik = 0;
+  async function daftarMusikGuru(segar) {
+    if (!segar && cacheMusikGuru && Date.now() - waktuCacheMusik < 40 * 60 * 1000) return cacheMusikGuru;
+    const { data, error } = await sb.from('musik').select('id, judul, path, dibuat').order('dibuat', { ascending: false });
+    if (error) throw error;
+    const paths = data.map((m) => m.path);
+    const urls = {};
+    if (paths.length) {
+      const r = await sb.storage.from('musik').createSignedUrls(paths, 3600);
+      (r.data || []).forEach((d) => { if (d.signedUrl) urls[d.path] = d.signedUrl; });
+    }
+    cacheMusikGuru = data.map((m) => ({ ...m, url: urls[m.path] })).filter((m) => m.url);
+    waktuCacheMusik = Date.now();
+    return cacheMusikGuru;
+  }
+  window.Editor && window.Editor.init({
+    maksDetik: C.MAKS_DURASI_DETIK,
+    toast: (m, e) => toast(m, e),
+    cekTeks: async (teks) => { const { data, error } = await sb.rpc('cek_teks', { teks, catat: true }); return error ? null : data; },
+    daftarMusikGuru: () => daftarMusikGuru(false),
+  });
   let sesi = null;
   let viewAktif = 'beranda';
 
@@ -577,18 +600,34 @@
   }
 
   async function siapkanVideo(f, tipe, durasiDiketahui) {
-    if (f.size > C.MAKS_UKURAN_MB * 1024 * 1024) return toast('Video terlalu besar (maks ' + C.MAKS_UKURAN_MB + ' MB). Pakai "Rekam di aplikasi" supaya ukurannya kecil.', true);
-    const ext = Object.keys(TIPE).find((k) => TIPE[k] === tipe) || 'mp4';
-    fileDipilih = new File([f], 'video.' + (tipe === 'video/quicktime' ? 'mov' : ext), { type: tipe });
+    if (f.size > 400 * 1024 * 1024) return toast('Video terlalu besar (maks. 400 MB untuk diedit).', true);
+    // 1) baca durasi
+    const urlSumber = URL.createObjectURL(f);
+    const probe = document.createElement('video'); probe.preload = 'metadata'; probe.muted = true; probe.src = urlSumber;
+    const bisaDibaca = await new Promise((ok) => { probe.onloadedmetadata = () => ok(true); probe.onerror = () => ok(false); setTimeout(() => ok(true), 4000); });
+    if (!bisaDibaca) { URL.revokeObjectURL(urlSumber); return toast('Video tidak bisa dibaca. Coba file lain.', true); }
+    const durProbe = isFinite(probe.duration) ? probe.duration : null;
+    const durAwal = durasiDiketahui || durProbe;
+    const paksa = f.size > C.MAKS_UKURAN_MB * 1024 * 1024 || (durAwal && durAwal > C.MAKS_DURASI_DETIK + 1);
+    // 2) editor (filter, efek, musik, stiker, teks, potong)
+    Musik.redam(true);
+    const hasil = window.Editor ? await window.Editor.buka(urlSumber, tipe, durAwal, paksa) : { asli: true, durasi: durAwal || 0 };
+    aturRedamMusik();
+    if (!hasil) { URL.revokeObjectURL(urlSumber); return; }
+    let blob = f, tipeAkhir = tipe, durAkhir = hasil.durasi || durAwal || 0;
+    if (!hasil.asli) { blob = hasil.blob; tipeAkhir = hasil.tipe; durAkhir = hasil.durasi; }
+    URL.revokeObjectURL(urlSumber);
+    if (blob.size > C.MAKS_UKURAN_MB * 1024 * 1024) return toast('Hasil video masih terlalu besar. Potong lebih pendek.', true);
+    if (durAkhir > C.MAKS_DURASI_DETIK + 1) return toast('Video masih terlalu panjang. Maksimal ' + C.MAKS_DURASI_DETIK + ' detik.', true);
+    // 3) siapkan formulir unggah
+    const ext = Object.keys(TIPE).find((k) => TIPE[k] === tipeAkhir) || 'mp4';
+    fileDipilih = new File([blob], 'video.' + (tipeAkhir === 'video/quicktime' ? 'mov' : ext), { type: tipeAkhir });
     urlPratinjau = URL.createObjectURL(fileDipilih);
     const v = $('#pratinjau');
     kunciVideo(v);
     v.src = urlPratinjau;
-    try {
-      await new Promise((ok, gagal) => { v.onloadedmetadata = ok; v.onerror = gagal; });
-    } catch (_) { resetUnggah(); return toast('Video tidak bisa dibaca. Coba file lain.', true); }
-    durasiVideo = Math.round(durasiDiketahui || (isFinite(v.duration) ? v.duration : 0));
-    if (durasiVideo > C.MAKS_DURASI_DETIK + 1) { resetUnggah(); return toast('Video terlalu panjang (' + durasiVideo + ' dtk). Maksimal ' + C.MAKS_DURASI_DETIK + ' detik.', true); }
+    await new Promise((ok) => { v.onloadedmetadata = ok; v.onerror = ok; setTimeout(ok, 4000); });
+    durasiVideo = Math.round(durAkhir);
     posterBlob = await buatPoster(v).catch(() => null);
     $('#unggah-pilih').hidden = true;
     $('#form-unggah').hidden = false;
@@ -858,7 +897,7 @@
     tabGuru = t;
     $$('[data-guru]').forEach((x) => x.classList.toggle('aktif', x.dataset.guru === t));
     $$('.guru-bagian').forEach((s) => (s.hidden = s.id !== 'guru-' + t));
-    ({ moderasi: muatModerasi, siswa: muatUndangan, filter: muatFilter, rekap: muatRekap })[t]();
+    ({ moderasi: muatModerasi, siswa: muatUndangan, filter: muatFilter, musik: muatMusikGuru, rekap: muatRekap })[t]();
   }
 
   async function hitungModerasi() {
@@ -1039,6 +1078,46 @@
     $('#blok-kata').value = '';
     toast('"' + kata + '" diblokir.');
     muatFilter();
+  });
+
+  // --- musik dari guru ---
+  async function muatMusikGuru() {
+    const wadah = $('#daftar-musik');
+    wadah.innerHTML = '<p class="redup">Memuat…</p>';
+    try {
+      const daftar = await daftarMusikGuru(true);
+      wadah.innerHTML = daftar.length ? '' : '<div class="kartu">Belum ada musik. Unggah musik pertama di atas.</div>';
+      daftar.forEach((m) => {
+        const d = document.createElement('div'); d.className = 'kartu-musik';
+        d.innerHTML = '<span>🎶 ' + esc(m.judul) + '</span><audio controls preload="none"></audio><button class="btn btn-kecil btn-bahaya" type="button">Hapus</button>';
+        $('audio', d).src = m.url;
+        $('button', d).addEventListener('click', async () => {
+          const b = $('button', d);
+          if (b.dataset.yakin !== '1') { b.dataset.yakin = '1'; b.textContent = 'Yakin?'; return; }
+          const { error } = await sb.from('musik').delete().eq('id', m.id);
+          if (error) return toast(pesanError(error), true);
+          await sb.storage.from('musik').remove([m.path]);
+          d.remove(); cacheMusikGuru = null; toast('Musik dihapus.');
+        });
+        wadah.appendChild(d);
+      });
+    } catch (e) { wadah.innerHTML = '<p class="pesan-error">' + esc(pesanError(e)) + '</p>'; }
+  }
+  $('#musik-file').addEventListener('change', async (e) => {
+    const f = e.target.files && e.target.files[0]; e.target.value = '';
+    const out = $('#musik-pesan');
+    if (!f) return;
+    if (!/^audio\//.test(f.type)) { out.className = 'cek salah'; out.textContent = 'File harus audio (MP3/M4A/WAV).'; return; }
+    if (f.size > 20 * 1024 * 1024) { out.className = 'cek salah'; out.textContent = 'Maksimal 20 MB.'; return; }
+    const judul = ($('#musik-judul').value.trim() || f.name.replace(/\.[^.]+$/, '')).slice(0, 60);
+    out.className = 'cek'; out.textContent = '⏳ Mengunggah…';
+    const path = saya.id + '/' + Date.now() + '.' + ((f.name.split('.').pop() || 'mp3').toLowerCase());
+    const up = await sb.storage.from('musik').upload(path, f, { contentType: f.type, upsert: false });
+    if (up.error) { out.className = 'cek salah'; out.textContent = pesanError(up.error); return; }
+    const { error } = await sb.from('musik').insert({ judul, path });
+    if (error) { await sb.storage.from('musik').remove([path]); out.className = 'cek salah'; out.textContent = pesanError(error); return; }
+    out.className = 'cek ok'; out.textContent = '✅ "' + judul + '" siap dipakai siswa.';
+    $('#musik-judul').value = ''; cacheMusikGuru = null; muatMusikGuru();
   });
 
   // --- rekap nilai ---

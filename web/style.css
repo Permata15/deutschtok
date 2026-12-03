@@ -247,3 +247,47 @@ body.lindungi #aplikasi { filter: blur(28px); }
 
 .unduh-apk { margin-top: 14px; text-decoration: none; }
 .native .unduh-apk { display: none !important; }
+
+/* ---------- editor video ---------- */
+.editor { position: fixed; inset: 0; z-index: 70; background: #000; display: flex; flex-direction: column; }
+.ed-atas { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: calc(env(safe-area-inset-top, 0px) + 8px) 12px 8px; background: #0b0b10; }
+.ed-panggung { position: relative; flex: 1; min-height: 0; background: #111; overflow: hidden; }
+.ed-panggung canvas { position: absolute; top: 6px; bottom: 6px; left: 50%; transform: translateX(-50%); height: calc(100% - 12px); width: auto; max-width: calc(100% - 12px); aspect-ratio: 9/16; border-radius: 14px; touch-action: none; background: #000; }
+.ed-play { position: absolute; left: 12px; bottom: 12px; }
+.ed-pilih { position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); display: flex; align-items: center; gap: 10px;
+  background: rgba(0,0,0,.75); padding: 6px 12px; border-radius: 30px; font-size: .85rem; }
+.ed-pilih input { width: 130px; accent-color: #ffce00; }
+.ed-panel { background: #0b0b10; padding: 10px 12px 4px; min-height: 150px; max-height: 34vh; overflow-y: auto; }
+.ed-tab { display: flex; background: #000; border-top: 1px solid #1c1c24; padding-bottom: env(safe-area-inset-bottom, 0px); overflow-x: auto; }
+.ed-tab button { flex: 1; min-width: 64px; background: none; border: 0; color: #a3a3b2; padding: 8px 4px; font-size: 1.25rem; display: flex; flex-direction: column; align-items: center; gap: 2px; cursor: pointer; }
+.ed-tab button span { font-size: .66rem; }
+.ed-tab button.aktif { color: #fff; box-shadow: inset 0 3px 0 #ffce00; }
+.ed-chips { display: flex; gap: 8px; align-items: center; margin-bottom: 8px; flex-wrap: wrap; }
+.ed-gulir { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
+.ed-gulir::-webkit-scrollbar { display: none; }
+.ed-chip { flex: none; display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 70px; padding: 8px 10px; border-radius: 14px;
+  background: #1c1c26; border: 2px solid transparent; color: #fff; font-weight: 700; font-size: .78rem; cursor: pointer; }
+.ed-chip small { color: #a3a3b2; font-weight: 600; font-size: .66rem; }
+.ed-chip.aktif { border-color: #ffce00; background: #2a2614; }
+.ed-sw { width: 48px; height: 48px; border-radius: 12px; display: block; }
+.ed-em { font-style: normal; font-size: 1.6rem; line-height: 1; }
+.ed-label { font-size: .75rem; color: #a3a3b2; font-weight: 700; margin-right: 4px; flex: none; }
+.ed-baris { display: grid; gap: 4px; margin-bottom: 10px; }
+.ed-baris label { font-size: .85rem; color: #cfcfda; }
+.ed-baris input[type=range] { width: 100%; accent-color: #e2252b; }
+.ed-info { font-size: .8rem; color: #a3a3b2; margin: 4px 0 8px; }
+.ed-info.salah { color: #ff8a8d; } .ed-info.ok { color: #2ecc71; }
+.ed-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-bottom: 10px; }
+.ed-stk { font-size: 1.7rem; background: #1c1c26; border: 0; border-radius: 12px; padding: 6px 0; cursor: pointer; }
+.ed-kata { flex: none; border: 0; border-radius: 30px; padding: 8px 14px; font-weight: 900; font-size: .85rem; cursor: pointer; }
+.ed-teks { display: flex; gap: 8px; margin-bottom: 10px; }
+.ed-teks input { flex: 1; background: #1c1c26; color: #fff; border: 1px solid #2d2d3a; border-radius: 12px; padding: 10px 12px; font-size: 1rem; }
+.ed-proses { position: absolute; inset: 0; background: rgba(0,0,0,.82); display: grid; place-items: center; z-index: 3; }
+.ed-proses-isi { width: min(320px, 85vw); text-align: center; display: grid; gap: 12px; justify-items: center; }
+.ed-proses-isi .progres { width: 100%; }
+.ed-proses-isi small { color: #a3a3b2; }
+.ed-spin { width: 46px; height: 46px; border-radius: 50%; border: 5px solid #333; border-top-color: #ffce00; animation: putar 1s linear infinite; }
+@keyframes putar { to { transform: rotate(360deg); } }
+.kartu-musik { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--garis); }
+.kartu-musik span { flex: 1; }
+.kartu-musik audio { height: 34px; max-width: 160px; }

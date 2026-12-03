@@ -37,6 +37,8 @@ iPhone / laptop: pakai website, lalu "Tambahkan ke Layar Utama".
 | Skor | Video disetujui +10 · komentar +3 (maks 10/hari) · like +1 (maks 30/hari) · menonton +1 (maks 30/hari) · videomu di-like +1. |
 | Rekap nilai | **Guru → Rekap nilai → Unduh CSV** (buka di Excel). |
 | Musik latar | Dibuat oleh aplikasi (tanpa file MP3). Otomatis diam saat video bersuara. |
+| Editor video | Setelah merekam/memilih video: ✂️ potong & tempo, 🎨 10 filter, ✨ 11 efek (Konfetti, Herzen, Schnee, Flagge, VHS…), 🖼️ 10 latar, 🎵 8 musik bebas hak cipta + musik dari guru, 😀 stiker emoji & kata Jerman, 🔤 teks (wajib Jerman). |
+| Musik dari guru | **Guru → Musik**: unggah MP3/M4A (maks. 20 MB) yang boleh dipakai; siswa memilihnya di editor. |
 
 ## Mengubah sesuatu
 - Batas durasi/ukuran video: `web/config.js` (`MAKS_DURASI_DETIK`, `MAKS_UKURAN_MB`).

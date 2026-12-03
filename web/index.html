@@ -159,6 +159,7 @@
         <button class="tab-btn aktif" data-guru="moderasi" type="button">Moderasi <span id="badge-moderasi" class="badge" hidden></span></button>
         <button class="tab-btn" data-guru="siswa" type="button">Siswa</button>
         <button class="tab-btn" data-guru="filter" type="button">Filter kata</button>
+        <button class="tab-btn" data-guru="musik" type="button">Musik</button>
         <button class="tab-btn" data-guru="rekap" type="button">Rekap nilai</button>
       </div>
 
@@ -207,6 +208,17 @@
           <summary><b>Daftar kata terlarang</b></summary>
           <div id="daftar-terlarang"></div>
         </details>
+      </section>
+
+      <section id="guru-musik" class="guru-bagian" hidden>
+        <div class="kartu">
+          <p><b>Musik untuk siswa</b> <span class="redup">— muncul di editor video bagian "🎓 Dari guru".</span></p>
+          <p class="redup" style="font-size:.85rem">⚠️ Unggah hanya musik yang boleh dipakai (bebas royalti / berlisensi / milik sendiri). Lagu populer dari Spotify/YouTube dilindungi hak cipta.</p>
+          <input id="musik-judul" class="cari" type="text" maxlength="60" placeholder="Judul, mis. Deutsch-Pop Beat" aria-label="Judul musik">
+          <label class="btn btn-lebar" style="margin-top:8px"><input id="musik-file" type="file" accept="audio/*" hidden>🎵 Pilih file audio (MP3/M4A, maks. 20 MB)</label>
+          <p id="musik-pesan" class="cek"></p>
+        </div>
+        <div id="daftar-musik"></div>
       </section>
 
       <section id="guru-rekap" class="guru-bagian" hidden>
@@ -261,6 +273,8 @@
   <script src="config.js"></script>
   <script src="supabase.js"></script>
   <script src="musik.js"></script>
+  <script src="lagu.js"></script>
+  <script src="editor.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

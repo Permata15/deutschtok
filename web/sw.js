@@ -1,7 +1,7 @@
 // Service worker: menyimpan "kerangka" aplikasi agar cepat dibuka & bisa dipasang.
 // Video dan data TIDAK disimpan di HP (tetap privat di server).
-const CACHE = 'deutschtok-v3';
-const KERANGKA = ['./', 'index.html', 'style.css', 'app.js', 'musik.js', 'config.js', 'supabase.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
+const CACHE = 'deutschtok-v4';
+const KERANGKA = ['./', 'index.html', 'style.css', 'app.js', 'musik.js', 'lagu.js', 'editor.js', 'config.js', 'supabase.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(KERANGKA))); self.skipWaiting(); });
 self.addEventListener('activate', (e) => {
   e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE).map((k) => caches.delete(k)))));
