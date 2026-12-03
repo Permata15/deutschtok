@@ -1,83 +1,50 @@
-# DeutschTok — Panduan Pasang
+# DeutschTok — Panduan
 
 Aplikasi video pendek mirip TikTok, khusus siswa SMA Santa Laurensia, **wajib bahasa Jerman**.
 
-## Isi folder
-```
-deutschtok/
-├── supabase/01_skema.sql   ← database lengkap (tempel di SQL Editor)
-└── app/                     ← website yang diunggah ke Netlify
-    ├── config.js            ← SATU-SATUNYA file yang perlu kamu ubah
-    ├── index.html, app.js, style.css, musik.js
-    ├── kamus.txt            ← ±140.000 kata Jerman untuk filter
-    └── sw.js, manifest.webmanifest, icon-*.png  ← supaya bisa dipasang di HP
-```
+## Alamat
+| | |
+|---|---|
+| 🌐 Website | https://permata15.github.io/deutschtok/ |
+| 🤖 APK Android (anti screenshot) | https://permata15.github.io/deutschtok/DeutschTok.apk |
+| 🗄️ Database | Supabase, organisasi **Deutsch32**, project **DeutschTok** (`evqhwpisqtsowxpfjiez`) |
+| 🔑 Login Google | Google Cloud, project "My First Project", OAuth client "Web client 1" (Internal: hanya akun sekolah) |
+| 💻 Kode | GitHub `Permata15/deutschtok` — setiap perubahan otomatis membangun ulang website + APK |
+| 👩‍🏫 Guru pertama | rahli.permata@santa-laurensia.sch.id |
 
-## Cara menjalankan
+## Mulai pakai (guru)
+1. Buka website → **Masuk dengan akun sekolah**.
+2. Menu **Guru → Filter kata → 📚 Pasang / perbarui kamus Jerman** (sekali saja, ±1 menit). **Wajib** — tanpa kamus semua teks ditolak.
+3. Menu **Guru → Siswa** → tempel dari Excel 3 kolom `email | nama | kelas` → **Kirim undangan**.
+4. Bagikan alamat website atau link APK ke siswa.
 
-### 1. Buat project Supabase (akun email baru)
-1. Masuk ke https://supabase.com dengan email baru → **New project**.
-2. Nama: `DeutschTok`, Region: **Southeast Asia (Singapore)**, buat password database (simpan baik-baik).
-3. Tunggu ±2 menit sampai project siap.
+## Siswa memasang APK
+1. Buka link APK di HP Android → unduh `DeutschTok.apk`.
+2. Izinkan "Instal dari sumber tidak dikenal" untuk Chrome/File Manager bila diminta.
+3. Buka DeutschTok → **Masuk dengan akun sekolah** → pilih akun @santa-laurensia.sch.id.
+4. Di APK, screenshot dan rekam layar **benar-benar diblokir** (layar hitam).
 
-### 2. Pasang database
-1. Buka file `supabase/01_skema.sql`, cari bagian **11. GURU PERTAMA** di paling bawah.
-2. Ganti `guru@santa-laurensia.sch.id` dengan **email sekolah kamu**.
-3. Di Supabase: **SQL Editor → New query** → tempel seluruh isi file → **Run**.
-   Harus muncul "Success. No rows returned".
-
-### 3. Aktifkan login Google
-1. Buka https://console.cloud.google.com → buat project "DeutschTok".
-2. **APIs & Services → OAuth consent screen**:
-   - Jika project dibuat dengan akun Google sekolah, pilih **Internal** → otomatis hanya akun @santa-laurensia.sch.id yang bisa login (paling aman).
-   - Jika memakai Gmail pribadi, pilih **External** lalu **Publish app**. (Database tetap menolak akun non-sekolah.)
-3. **Credentials → Create credentials → OAuth client ID → Web application**.
-   - *Authorized redirect URIs*: `https://<kode-project>.supabase.co/auth/v1/callback`
-     (lihat di Supabase: Authentication → Sign In / Providers → Google, ada "Callback URL").
-4. Salin **Client ID** dan **Client Secret** → tempel di Supabase: **Authentication → Sign In / Providers → Google → Enable**.
-5. Di bagian **Email** provider, matikan *Allow new users to sign up* (supaya hanya lewat Google).
-
-### 4. Sambungkan website ke database
-1. Supabase: **Project Settings → API Keys**, salin **Project URL** dan **Publishable key** (`sb_publishable_…`).
-2. Buka `app/config.js`, isi:
-   ```js
-   SUPABASE_URL: 'https://xxxx.supabase.co',
-   SUPABASE_KEY: 'sb_publishable_xxxx',
-   ```
-   ⚠️ Jangan pernah memakai key `service_role`/`secret` di sini.
-
-### 5. Online-kan di Netlify
-1. Buka https://app.netlify.com/drop → seret **folder `app`** ke halaman itu.
-2. Catat alamatnya, mis. `https://deutschtok-sanlau.netlify.app` (bisa diganti di *Site configuration → Change site name*).
-3. Kembali ke Supabase: **Authentication → URL Configuration**
-   - *Site URL*: alamat Netlify tadi
-   - *Redirect URLs*: tambahkan alamat yang sama.
-
-### 6. Persiapan pertama sebagai guru
-1. Buka alamat Netlify → **Masuk dengan akun sekolah** (email yang tadi ditulis di SQL).
-2. Menu **Guru → Filter kata → 📚 Pasang kamus Jerman** (±1 menit, cukup sekali). **Wajib**, tanpa kamus semua teks akan ditolak.
-3. Menu **Guru → Siswa** → tempel dari Excel 3 kolom: `email | nama | kelas` → **Kirim undangan**.
-4. Bagikan alamat aplikasi ke siswa. Di HP: buka di Chrome → menu ⋮ → **Tambahkan ke layar utama** (atau tombol "Pasang aplikasi" di Profil).
+iPhone / laptop: pakai website, lalu "Tambahkan ke Layar Utama".
 
 ## Cara kerja fitur
 | Fitur | Cara kerjanya |
 |---|---|
 | Hanya siswa diundang | Database menolak akun yang bukan `@santa-laurensia.sch.id` atau tidak ada di daftar undangan. Cabut undangan → akun langsung nonaktif. |
-| Wajib bahasa Jerman | Setiap kata di caption & komentar dicek ke kamus ±140 rb kata Jerman (termasuk kata majemuk). Kata Indonesia/Inggris ditolak. Pemeriksaan terjadi di database, jadi tidak bisa diakali. |
-| Kata kasar & bullying | ±150 kata/frasa terlarang (Jerman + Indonesia + Inggris). Guru bisa menambah dari menu **Filter kata**. |
-| Video bahasa Jerman | Video berstatus *menunggu* sampai guru menonton dan menekan **Setujui**. |
-| Leaderboard | "Video terbanyak" (video disetujui) dan "Skor keaktifan", bisa semua waktu / 7 hari. |
-| Skor | Video disetujui +10 · komentar +3 (maks 10/hari) · like +1 (maks 30/hari) · menonton +1 (maks 30/hari) · videomu di-like +1. Unlike = poin ditarik. |
-| Rekap nilai | Menu **Guru → Rekap nilai → Unduh CSV** (bisa dibuka di Excel). |
-| Musik latar | Musik lembut dibuat oleh aplikasi (tanpa file MP3, aman hak cipta). Otomatis diam saat video bersuara. Bisa dimatikan. |
+| Wajib bahasa Jerman | Setiap kata caption & komentar dicek ke kamus ±140 rb kata Jerman (termasuk kata majemuk). Kata Indonesia/Inggris ditolak. Pemeriksaan di database — tidak bisa diakali. |
+| Kata kasar & bullying | ±140 kata/frasa terlarang (Jerman + Indonesia + Inggris). Guru bisa menambah dari **Filter kata**. |
+| Video bahasa Jerman | Video berstatus *menunggu* sampai guru menonton & menekan **Setujui**. |
+| Leaderboard | "Video terbanyak" & "Skor keaktifan", semua waktu / 7 hari. |
+| Skor | Video disetujui +10 · komentar +3 (maks 10/hari) · like +1 (maks 30/hari) · menonton +1 (maks 30/hari) · videomu di-like +1. |
+| Rekap nilai | **Guru → Rekap nilai → Unduh CSV** (buka di Excel). |
+| Musik latar | Dibuat oleh aplikasi (tanpa file MP3). Otomatis diam saat video bersuara. |
 
-## Yang bisa kamu ubah
-- **Batas durasi/ukuran video**: `config.js` → `MAKS_DURASI_DETIK`, `MAKS_UKURAN_MB`.
-- **Nilai poin**: di `01_skema.sql`, cari `beri_poin(` (angka ke-3 = poin, ke-5 = batas harian).
-- **Batas unggah per hari** (default 5): cari `>= 5` di fungsi `video_sebelum_insert`.
-- **Warna**: bagian `:root` di `style.css`.
+## Mengubah sesuatu
+- Batas durasi/ukuran video: `web/config.js` (`MAKS_DURASI_DETIK`, `MAKS_UKURAN_MB`).
+- Nilai poin: `supabase/01_skema.sql`, cari `beri_poin(`.
+- Simpan perubahan di GitHub → website + APK otomatis diperbarui (±3 menit).
 
-## Batasan yang perlu diketahui
-- **Screenshot tidak bisa diblokir 100% di website** (aturan browser, termasuk Android & iPhone). Yang dipasang: watermark nama + email penonton di setiap video (pelaku mudah dilacak), layar diburamkan saat aplikasi ditinggal / tombol PrintScreen, dan menu unduh video dimatikan. Blokir penuh hanya bisa di aplikasi Android (APK) — bisa dibuat nanti.
-- **Filter bahasa tidak sempurna**: kata Inggris yang juga kata Jerman (mis. "so cool", "smart") tetap lolos. Kata Jerman langka/slang bisa tertolak → muncul di "Kata yang sering ditolak", tinggal klik **Izinkan**.
-- **Kuota Supabase gratis**: penyimpanan 1 GB dan transfer ±5 GB/bulan. Pakai tombol **"Rekam di aplikasi"** (720p hemat, ±8 MB per menit). Jika kelas sangat aktif, transfer bisa habis → upgrade Supabase Pro (US$25/bulan) atau hapus video lama.
+## Batasan
+- **Website**: screenshot tidak bisa diblokir 100% (aturan browser) — diganti watermark nama penonton + layar buram saat ditinggal. **APK**: diblokir penuh.
+- **Filter bahasa** tidak sempurna: kata yang sama di Inggris & Jerman (mis. "so cool") lolos. Kata Jerman yang tertolak muncul di "Kata yang sering ditolak" → klik **Izinkan**.
+- **Kuota Supabase gratis**: penyimpanan 1 GB, transfer ±5 GB/bulan. Pakai "Rekam di aplikasi" (hemat). Jika penuh: hapus video lama atau upgrade.
+- **APK versi baru**: tanda tangan APK berubah tiap build. Jika suatu saat ada APK baru, hapus yang lama dulu. (Jarang perlu — isi aplikasi otomatis mengikuti website.)
